@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ágape Cakke</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&display=swap" rel="stylesheet">
+
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark container">
+      <a class="navbar-brand" href="#">
+        <img src="/img/logo.jpg" alt="logo"> Ágape Cakke
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <div class="clock" id="clock"></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== INICIO ===== -->
+  <!-- ===== INICIO ===== -->
+<section id="about" class="about-section py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Texto a la izquierda -->
+      <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
+        <h2 class="mb-3">Bienvenidos a Ágape Cakke</h2>
+        <p class="lead">Endulzamos tus momentos especiales con <b>amor y creatividad</b>.  
+        Cada torta es elaborada con pasión, cuidando cada detalle para hacer de tu celebración un recuerdo inolvidable. 🎂</p>
+        <a href="#cakes" class="btn btn-primary mt-3">Ver nuestras tortas</a>
+      </div>
+      <!-- Imagen a la derecha -->
+      <div class="col-lg-6 col-md-12 text-center">
+        <img src="/img/logo.jpg" alt="Logo Ágape Cakke" class="img-fluid rounded shadow">
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ===== TORTAS / CARRUSEL ===== -->
+<section id="cakes" class="py-5 text-center">
+  <div class="container">
+    <!-- Encabezado -->
+    <h2 class="mb-3" style="font-family: 'Pacifico', cursive;">Nuestros Modelos</h2>
+    <p class="text-muted mb-4">Desde tortas clásicas hasta diseños creativos, en <b>Ágape Cakke</b> encontrarás el postre perfecto para cada ocasión especial. 🎉</p>
+    
+    <!-- Carrusel -->
+    <div class="carousel-container">
+      <button class="prev">&#10094;</button>
+      <div class="carousel-track">
+        <div class="card">
+          <img src="/img/1.jpg" alt="Vainilla">
+        </div>
+        <div class="card">
+          <img src="/img/2.jpg" alt="Red Velvet">
+        </div>
+        <div class="card">
+          <img src="/img/3.jpg" alt="Tropical">
+        </div>
+        <div class="card">
+          <img src="/img/4.jpg" alt="Oreo">
+        </div>
+        <div class="card">
+          <img src="/img/5.jpg" alt="Fresas">
+        </div>
+        <div class="card">
+          <img src="/img/6.jpg" alt="Arcoiris">
+        </div>
+      </div>
+      <button class="next">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+<script>
+const track = document.querySelector(".carousel-track");
+const prevBtn = document.querySelector(".prev");
+const nextBtn = document.querySelector(".next");
+const cards = document.querySelectorAll(".card");
+let index = 0;
+let visibleCards = window.innerWidth <= 768 ? 1 : 3; // cambia según tamaño
+const totalCards = cards.length;
+
+// Función para actualizar el movimiento
+function updateCarousel() {
+  const cardWidth = cards[0].offsetWidth + 20;
+  track.style.transform = `translateX(${-index * cardWidth}px)`;
+}
+
+// Botón siguiente
+nextBtn.addEventListener("click", () => {
+  if (index < totalCards - visibleCards) {
+    index++;
+  } else {
+    index = 0;
+  }
+  updateCarousel();
+});
+
+// Botón anterior
+prevBtn.addEventListener("click", () => {
+  if (index > 0) {
+    index--;
+  } else {
+    index = totalCards - visibleCards;
+  }
+  updateCarousel();
+});
+
+// Temporizador automático cada 10 segundos
+setInterval(() => {
+  if (index < totalCards - visibleCards) {
+    index++;
+  } else {
+    index = 0;
+  }
+  updateCarousel();
+}, 10000);
+
+// Detectar cambio de tamaño (desktop <-> móvil)
+window.addEventListener("resize", () => {
+  visibleCards = window.innerWidth <= 768 ? 1 : 3;
+  index = 0; // reinicia al cambiar tamaño
+  updateCarousel();
+});
+
+updateCarousel();
+</script>
+
+
+
+  <!-- ===== UBICACIÓN ===== -->
+  <!-- ===== UBICACIÓN ===== -->
+<section id="location" class="py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Información de contacto -->
+      <div class="col-lg-5 col-md-12 mb-4 mb-lg-0">
+        <h2 class="mb-3" >Nuestra Ubicación</h2>
+        <p class="text-muted">Visítanos en nuestra sede principal.  
+          Te esperamos con los brazos abiertos o contáctanos por los siguientes medios:</p>
+        
+        <ul class="list-unstyled mt-4">
+          <li><strong>📍 Dirección:</strong> Caracas, Venezuela</li>
+          <li><strong>📞 Teléfono:</strong> +58 412-9525335</li>
+          <li><strong>📧 Correo:</strong> agapecakke@gmail.com</li>
+          <li><strong>👩‍🍳 Propietaria:</strong> Estefany Camero</li>
+        </ul>
+      </div>
+      
+      <!-- Mapa -->
+      <div class="col-lg-7 col-md-12">
+        <div class="map-container shadow rounded">
+          <div id="map"></div>
+
+            <script>
+                const map = L.map('map').setView([10.510804, -66.936935], 19); // Coordenadas de Caracas
+    
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(map);
+    
+                L.marker([10.510804, -66.936935]).addTo(map)
+                .bindPopup('Ágape Cakke<br>Caracas, Venezuela')
+                .openPopup();
+            </script>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- ===== CONTACTO ===== -->
+  <!-- ===== CONTACTO ===== -->
+<section id="contact" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">💌 Contáctanos</h2>
+    
+    <form id="contactForm" class="row g-3 justify-content-center contact-form shadow p-4 rounded">
+      <!-- Nombre -->
+      <div class="col-md-6">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control" id="nombre" name="nombre" required maxlength="30" placeholder="Escribe tu nombre">
+      </div>
+      <!-- Correo -->
+      <div class="col-md-6">
+        <label class="form-label">Correo</label>
+        <input type="email" class="form-control" id="correo" name="correo" required placeholder="tuemail@ejemplo.com">
+      </div>
+      <!-- Mensaje -->
+      <div class="col-12">
+        <label class="form-label">Mensaje</label>
+        <textarea class="form-control" id="mensaje" rows="4" required placeholder="Escribe tu mensaje aquí..."></textarea>
+      </div>
+      <!-- Botón -->
+      <div class="col-12 text-center">
+        <button type="submit" class="btn btn-custom">Enviar</button>
+      </div>
+    </form>
+
+    <!-- Mensaje de éxito -->
+    <div id="successMessage" class="alert alert-success mt-4 text-center" style="display: none;">
+      🎉 ¡Tu mensaje fue enviado correctamente!
+    </div>
+  </div>
+</section>
+
+<script>
+// Evitar números en el campo nombre
+document.getElementById("nombre").addEventListener("keypress", function (e) {
+  if (!/[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/.test(e.key)) {
+    e.preventDefault();
+  }
+});
+
+// Manejar envío de formulario
+document.getElementById("contactForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  
+  // Mostrar mensaje de éxito
+  document.getElementById("successMessage").style.display = "block";
+
+  // Resetear formulario
+  document.getElementById("contactForm").reset();
+
+  // Ocultar mensaje después de 5 segundos
+  setTimeout(() => {
+    document.getElementById("successMessage").style.display = "none";
+  }, 5000);
+});
+</script>
+
+      <!-- Video -->
+      <div class="mt-5 text-center">
+        <h2>Conoce más sobre nosotros</h2>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEOID" title="YouTube video" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2025 Ágape Cakke. Todos los derechos reservados.</p>
+    <p>
+      <a href="#">Facebook</a> | 
+      <a href="#">Instagram</a> | 
+      <a href="#">TikTok</a>
+    </p>
+  </footer>
+
+  <!-- JS: Bootstrap + Reloj -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function updateClock() {
+      const now = new Date();
+      let h = now.getHours();
+      let m = now.getMinutes();
+      let s = now.getSeconds();
+      let ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12;
+      h = h ? h : 12;
+      m = m < 10 ? '0' + m : m;
+      s = s < 10 ? '0' + s : s;
+      document.getElementById('clock').innerText = h + ":" + m + ":" + s + " " + ampm;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
